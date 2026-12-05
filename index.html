@@ -1,55 +1,182 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#07091b"><title>Tic Tac Toe BY SUMIT</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#faf8f5">
+  <title>Tic Tac Toe — Sumit Yadav</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="space-bg"><div class="nebula n1"></div><div class="nebula n2"></div><div class="stars"></div><div class="floor"></div></div>
-<main class="shell">
-<header class="topbar"><a class="brand" href="#"><span class="logo">✳</span><span><b>BATTLE<span> - BEGIN!</span></b><small>Sumit-Yadav</small></span></a><div class="top-actions"><span class="online"><i></i> SYSTEM ONLINE</span><button id="soundToggle" class="sound">♫ <span>SOUND ON</span></button></div></header>
-<section class="hero">
-  <div class="eyebrow">✦ THE ULTIMATE NEON BATTLEFIELD ✦</div>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#">
+        <span class="logo">X/O</span>
+        <span>
+          <b>Tic Tac Toe</b>
+          <small>Sumit Yadav</small>
+        </span>
+      </a>
 
-  <h1>
-    TIC TAC <span>TOE</span>
-  </h1>
+      <div class="top-actions">
+        <span class="online"><i></i> Ready</span>
+        <button id="soundToggle" class="sound" type="button">Sound: On</button>
+      </div>
+    </header>
 
-  <p>⚡ THINK FAST. STRIKE SMART. RULE THE GRID. ⚡</p>
-</section>
-<section class="layout">
-<aside class="panel mode-panel"><h2>⌘ &nbsp; GAME MODE</h2>
-<button class="mode active" data-mode="computer"><b>◈</b><span><strong>VS COMPUTER</strong><small>Challenge the AI</small></span><em>›</em></button>
-<button class="mode" data-mode="friends"><b>◇</b><span><strong>VS PLAYER</strong><small>Local multiplayer</small></span><em>›</em></button>
-<div class="divider"></div><label for="difficulty">AI DIFFICULTY</label><select id="difficulty"><option value="easy">EASY</option><option value="medium">MEDIUM</option><option value="hard" selected>HARD / UNBEATABLE</option></select>
-<div class="tip"><b>✦ PRO TIP</b><p>Control the center and corners to dominate the grid.</p></div></aside>
-<section class="arena"><div class="arena-top"><span><i></i> LIVE MATCH</span><span id="roundLabel">ROUND 01</span></div>
-<div class="turn" id="turnBanner"><span id="turnSymbol" class="turn-symbol x">×</span><span><small>YOUR NEXT MOVE</small><strong id="turnText">PLAYER X, MAKE YOUR MOVE</strong></span><i class="pulse"></i></div>
-<div class="board-wrap"><div class="board-glow"></div><div id="board" class="board" role="group" aria-label="Tic Tac Toe board">
-<button class="cell" data-i="0" aria-label="Row 1 column 1"></button><button class="cell" data-i="1" aria-label="Row 1 column 2"></button><button class="cell" data-i="2" aria-label="Row 1 column 3"></button>
-<button class="cell" data-i="3" aria-label="Row 2 column 1"></button><button class="cell" data-i="4" aria-label="Row 2 column 2"></button><button class="cell" data-i="5" aria-label="Row 2 column 3"></button>
-<button class="cell" data-i="6" aria-label="Row 3 column 1"></button><button class="cell" data-i="7" aria-label="Row 3 column 2"></button><button class="cell" data-i="8" aria-label="Row 3 column 3"></button><div id="winLine" class="win-line"></div></div><div class="platform"></div></div>
-<div class="actions"><button id="newGame" class="primary">↻ &nbsp; NEW ROUND</button><button id="undoMove" class="secondary">↶ &nbsp; UNDO MOVE</button><button id="resetScore" class="secondary">⌁ &nbsp; RESET SCORES</button></div><p class="keyboard">CLICK AN EMPTY TILE TO PLAY <span>•</span> PRESS <kbd>U</kbd> TO UNDO</p></section>
-<aside class="panel score-panel"><h2>♜ &nbsp; MATCH STATS</h2><div class="scores"><div class="score xscore"><b>×</b><small>PLAYER X</small><strong id="scoreX">0</strong><em>WINS</em></div><div class="score oscore"><b>○</b><small id="playerOLabel">AI / PLAYER O</small><strong id="scoreO">0</strong><em>WINS</em></div></div>
-<div class="draw"><span>● &nbsp; DRAWS</span><strong id="scoreDraw">0</strong></div><div class="divider"></div><div class="stat"><span>MATCHES PLAYED</span><b id="matchesPlayed">0</b></div><div class="stat"><span>WIN RATE · X</span><b id="winRate">0%</b></div><div class="badge">✦ &nbsp; EVERY MOVE MATTERS</div></aside>
-</section><footer class="site-footer">
-  <p class="footer-tagline">
-    ⚡ THINK FAST. PLAY SMART. RULE THE GRID.
-  </p>
+    <section class="hero">
+      <div class="eyebrow">Classic Grid Game</div>
+      <h1>Tic Tac <span>Toe</span></h1>
+      <p>Three in a row wins the round.</p>
+    </section>
 
-  <p class="footer-credit">
-    NEON GRID © 2026
-    <span class="footer-divider">|</span>
-    Built &amp; Crafted by
-    <a
-      href="https://sumityadavportfolio1.netlify.app/"
-      target="_blank"
-      rel="noopener noreferrer"
-    >Sumit Yadav ↗</a>
-  </p>
-</footer>
-</main>
-<div id="resultOverlay" class="overlay" hidden><div class="panel result"><div id="resultIcon" class="result-icon">✦</div><small>MATCH COMPLETE</small><h2 id="resultTitle">VICTORY</h2><p id="resultMessage">Excellent strategy.</p><button id="playAgain" class="primary">PLAY AGAIN ↗</button></div></div>
-<script src="script.js"></script></body></html>
+    <section class="layout">
+      <aside class="panel mode-panel">
+        <h2>Game Mode</h2>
+
+        <button class="mode active" data-mode="computer" type="button">
+          <b>1P</b>
+          <span>
+            <strong>VS Computer</strong>
+            <small>Play against computer</small>
+          </span>
+          <em>&rsaquo;</em>
+        </button>
+
+        <button class="mode" data-mode="friends" type="button">
+          <b>2P</b>
+          <span>
+            <strong>VS Player</strong>
+            <small>Two players on one screen</small>
+          </span>
+          <em>&rsaquo;</em>
+        </button>
+
+        <div class="divider"></div>
+
+        <label for="difficulty">Difficulty Level</label>
+        <select id="difficulty">
+          <option value="easy">Easy</option>
+          <option value="medium">Medium</option>
+          <option value="hard" selected>Hard</option>
+        </select>
+
+        <div class="tip">
+          <b>Note</b>
+          <p>Taking the center or a corner early gives more winning lines.</p>
+        </div>
+      </aside>
+
+      <section class="arena">
+        <div class="arena-top">
+          <span><i></i> Active Match</span>
+          <span id="roundLabel">Round 01</span>
+        </div>
+
+        <div class="turn" id="turnBanner">
+          <span id="turnSymbol" class="turn-symbol x">&times;</span>
+          <span>
+            <small>Current Turn</small>
+            <strong id="turnText">Player X turn</strong>
+          </span>
+          <i class="pulse"></i>
+        </div>
+
+        <div class="board-wrap">
+          <div id="board" class="board" role="group" aria-label="Tic Tac Toe board">
+            <button class="cell" data-i="0" aria-label="Row 1 column 1" type="button"></button>
+            <button class="cell" data-i="1" aria-label="Row 1 column 2" type="button"></button>
+            <button class="cell" data-i="2" aria-label="Row 1 column 3" type="button"></button>
+            <button class="cell" data-i="3" aria-label="Row 2 column 1" type="button"></button>
+            <button class="cell" data-i="4" aria-label="Row 2 column 2" type="button"></button>
+            <button class="cell" data-i="5" aria-label="Row 2 column 3" type="button"></button>
+            <button class="cell" data-i="6" aria-label="Row 3 column 1" type="button"></button>
+            <button class="cell" data-i="7" aria-label="Row 3 column 2" type="button"></button>
+            <button class="cell" data-i="8" aria-label="Row 3 column 3" type="button"></button>
+            <div id="winLine" class="win-line"></div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="newGame" class="primary" type="button">New Round</button>
+          <button id="undoMove" class="secondary" type="button">Undo</button>
+          <button id="resetScore" class="secondary" type="button">Reset Scores</button>
+        </div>
+
+        <p class="keyboard">
+          Click any empty square to play <span>&middot;</span> Press <kbd>U</kbd> to undo
+        </p>
+      </section>
+
+      <aside class="panel score-panel">
+        <h2>Scoreboard</h2>
+
+        <div class="scores">
+          <div class="score xscore">
+            <b>&times;</b>
+            <small>Player X</small>
+            <strong id="scoreX">0</strong>
+            <em>Wins</em>
+          </div>
+
+          <div class="score oscore">
+            <b>&#9675;</b>
+            <small id="playerOLabel">Computer / O</small>
+            <strong id="scoreO">0</strong>
+            <em>Wins</em>
+          </div>
+        </div>
+
+        <div class="draw">
+          <span>Draws</span>
+          <strong id="scoreDraw">0</strong>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="stat">
+          <span>Matches Played</span>
+          <b id="matchesPlayed">0</b>
+        </div>
+
+        <div class="stat">
+          <span>Win Rate (X)</span>
+          <b id="winRate">0%</b>
+        </div>
+
+        <div class="badge">Session Score Tracking</div>
+      </aside>
+    </section>
+
+    <footer class="site-footer">
+      <p class="footer-tagline">
+        Tic Tac Toe &mdash; Clean Web Game
+      </p>
+
+      <p class="footer-credit">
+        &copy; 2026 Sumit Yadav
+        <span class="footer-divider">|</span>
+        <a
+          href="https://sumityadavportfolio1.netlify.app/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Portfolio &#8599;</a>
+      </p>
+    </footer>
+  </main>
+
+  <div id="resultOverlay" class="overlay" hidden>
+    <div class="panel result">
+      <div id="resultIcon" class="result-icon">X</div>
+      <small>Round Over</small>
+      <h2 id="resultTitle">Player X Wins</h2>
+      <p id="resultMessage">Three marks lined up.</p>
+      <button id="playAgain" class="primary" type="button">Play Again</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
